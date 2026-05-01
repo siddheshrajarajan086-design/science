@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Study Guide — Light & Optics</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0d0f1a;
+    --surface: #161928;
+    --surface2: #1e2235;
+    --border: #2a2f4a;
+    --accent: #5b8cf0;
+    --accent2: #f05b8c;
+    --accent3: #5bf0c4;
+    --accent4: #f0c45b;
+    --text: #e8ecf5;
+    --text2: #a0a8c0;
+    --red: #ff6b6b;
+    --green: #6bff9e;
+    --yellow: #ffd56b;
+    --purple: #bf6bff;
+    --orange: #ff9b6b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0f1a 0%, #1a1040 50%, #0d1a2a 100%);
+    padding: 60px 40px;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(91,140,240,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(91,240,196,0.08) 0%, transparent 60%);
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 96px);
+    letter-spacing: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+  }
+  .hero p {
+    color: var(--text2);
+    font-size: 18px;
+    margin-top: 12px;
+    position: relative;
+  }
+  .hero .warning {
+    display: inline-block;
+    background: var(--accent2);
+    color: white;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-weight: 700;
+    margin-top: 16px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav a {
+    color: var(--text2);
+    text-decoration: none;
+    padding: 16px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  .section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--border);
+    line-height: 1;
+    min-width: 60px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: 2px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .card-accent { border-left: 4px solid var(--accent); }
+  .card-green { border-left: 4px solid var(--accent3); }
+  .card-yellow { border-left: 4px solid var(--accent4); }
+  .card-red { border-left: 4px solid var(--accent2); }
+  .card-purple { border-left: 4px solid var(--purple); }
+
+  /* GRID LAYOUTS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media(max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .nav { padding: 0 16px; }
+    .section { padding: 40px 0; }
+  }
+
+  /* FORMULA BOX */
+  .formula {
+    background: #0a0c15;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    color: var(--accent3);
+    margin: 16px 0;
+    letter-spacing: 1px;
+  }
+  .formula small {
+    display: block;
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 8px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text2);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:hover td { background: var(--surface2); }
+  .pos { color: var(--green); font-weight: 600; }
+  .neg { color: var(--red); font-weight: 600; }
+
+  /* SVG DIAGRAMS */
+  .diagram-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .diagram-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text2);
+    margin-bottom: 12px;
+  }
+  svg text { font-family: 'DM Sans', sans-serif; }
+
+  /* SALT BOX */
+  .salt-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .salt-item {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .salt-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .salt-word {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text2);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .salt-options {
+    font-size: 12px;
+    color: var(--text);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* STEPS */
+  .steps { list-style: none; counter-reset: steps; }
+  .steps li {
+    counter-increment: steps;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .steps li::before {
+    content: counter(steps);
+    background: var(--accent);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 2px;
+  }
+  .badge-blue { background: rgba(91,140,240,0.2); color: var(--accent); }
+  .badge-green { background: rgba(91,240,196,0.2); color: var(--accent3); }
+  .badge-red { background: rgba(240,91,140,0.2); color: var(--accent2); }
+  .badge-yellow { background: rgba(240,196,91,0.2); color: var(--accent4); }
+  .badge-purple { background: rgba(191,107,255,0.2); color: var(--purple); }
+
+  /* HIGHLIGHT */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(91,140,240,0.1), rgba(91,240,196,0.05));
+    border: 1px solid rgba(91,140,240,0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+
+  /* CHEAT ROW */
+  .cheat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cheat-row:last-child { border-bottom: none; }
+  .cheat-key { font-weight: 600; color: var(--text); }
+  .cheat-val { color: var(--text2); font-size: 14px; text-align: right; }
+
+  /* MNEMONIC */
+  .mnemonic {
+    background: linear-gradient(135deg, rgba(191,107,255,0.15), rgba(91,140,240,0.1));
+    border: 2px dashed rgba(191,107,255,0.4);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .mnemonic .phrase {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--purple);
+  }
+  .mnemonic .explain {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 8px;
+  }
+
+  /* QUICK CHECK */
+  .qcheck {
+    background: rgba(240,196,91,0.08);
+    border: 1px solid rgba(240,196,91,0.3);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+  .qcheck-q { font-weight: 700; margin-bottom: 8px; }
+  .qcheck-a { color: var(--accent3); font-size: 14px; }
+
+  p, li { font-size: 15px; }
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  h4 { font-size: 16px; margin: 16px 0 8px; }
+  strong { color: var(--accent4); }
+
+  .warning-box {
+    background: rgba(240,91,140,0.1);
+    border: 1px solid var(--accent2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .warning-box::before {
+    content: "⚠️ COMMON MISTAKE: ";
+    font-weight: 700;
+    color: var(--accent2);
+  }
+
+  /* SPECTRUM BAR */
+  .spectrum-bar {
+    height: 40px;
+    border-radius: 8px;
+    background: linear-gradient(to right, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+    margin: 16px 0;
+    position: relative;
+  }
+  .spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* EM SPECTRUM */
+  .em-bar {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 16px 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .em-seg {
+    flex: 1;
+    padding: 12px 4px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .mirror-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mirror-case {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+  }
+  .mirror-case h5 {
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .img-char {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Physics Study Guide</h1>
+  <p>Light &amp; Optics — Complete Unit Review</p>
+  <div class="warning">⚡ Test Tomorrow — Study Hard!</div>
+</div>
+
+<nav class="nav">
+  <a href="#light">1. Light Basics</a>
+  <a href="#em">2. EM Spectrum</a>
+  <a href="#reflection">3. Reflection</a>
+  <a href="#mirrors">4. Mirrors</a>
+  <a href="#refraction">5. Refraction</a>
+  <a href="#tir">6. Total Internal Reflection</a>
+  <a href="#lenses">7. Lenses</a>
+  <a href="#equations">8. Equations</a>
+  <a href="#eye">9. The Eye</a>
+  <a href="#cheatsheet">🔥 Cheat Sheet</a>
+</nav>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: LIGHT BASICS -->
+<!-- ============================================================ -->
+<section id="light" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title" style="color:var(--accent)">Light &amp; The Ray Model</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-accent">
+        <h3>What is Light?</h3>
+        <ul>
+          <li>Light is a form of <strong>energy</strong> that travels in waves</li>
+          <li>It is an <strong>electromagnetic wave</strong> — it carries both electric and magnetic energy</li>
+          <li>Travels through empty space (vacuum) at <strong>c = 3.0 × 10⁸ m/s</strong></li>
+          <li>Speed of light is <em>slower</em> in any other medium</li>
+          <li><strong>Wavelength (λ)</strong>: distance from one crest to the next crest</li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <h3>The Ray Model of Light</h3>
+        <ul>
+          <li>Light travels in straight lines called <strong>rays</strong></li>
+          <li>Rays have arrows showing the direction of travel</li>
+          <li>A <strong>medium</strong> is any substance through which light travels (solid, liquid, gas)</li>
+          <li>Light can be: <span class="badge badge-blue">Reflected</span> <span class="badge badge-green">Transmitted</span> <span class="badge badge-red">Absorbed</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>Types of Objects — How they interact with light</h3>
+      <div class="grid-3" style="margin-top:12px">
+        <div style="text-align:center;padding:12px;background:var(--surface2);border-radius:8px">
+          <div style="font-size:24px;margin-bottom:8px">🪟</div>
+          <div style="font-weight:700;color:var(--accent3)">TRANSPARENT</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:6px">Light passes through completely. You can clearly see the other side. <em>e.g., clear glass, window</em></div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--surface2);border-radius:8px">
+          <div style="font-size:24px;margin-bottom:8px">🧊</div>
+          <div style="font-weight:700;color:var(--accent4)">TRANSLUCENT</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:6px">Allows <em>some</em> light through but scatters it. Objects look blurry. <em>e.g., frosted glass, wax paper</em></div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--surface2);border-radius:8px">
+          <div style="font-size:24px;margin-bottom:8px">🧱</div>
+          <div style="font-weight:700;color:var(--accent2)">OPAQUE</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:6px">No light passes through. You cannot see through it. <em>e.g., wood, bricks</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-red">
+      <h3>Reflection vs. Absorption vs. Transmission</h3>
+      <div class="grid-3" style="margin-top:12px">
+        <div>
+          <strong>Reflection</strong>
+          <p style="font-size:13px;margin-top:6px">Light "bounces off" a surface. Two types:<br>
+          <span class="badge badge-blue">Specular</span> off smooth/shiny surface (mirror, still water)<br>
+          <span class="badge badge-yellow">Diffuse</span> off irregular/dull surface (crumpled paper)</p>
+        </div>
+        <div>
+          <strong>Absorption</strong>
+          <p style="font-size:13px;margin-top:6px">Light energy stays in the object and converts to heat. Black surfaces absorb the most light.</p>
+        </div>
+        <div>
+          <strong>Transmission</strong>
+          <p style="font-size:13px;margin-top:6px">Light travels through an object and continues. e.g., holding white paper to a light — you see some light coming through.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: EM SPECTRUM -->
+<!-- ============================================================ -->
+<section id="em" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title" style="color:var(--accent3)">Electromagnetic Spectrum</div>
+      </div>
+    </div>
+
+    <p style="margin-bottom:20px">The electromagnetic spectrum is all types of EM waves arranged by <strong>wavelength</strong> (and therefore frequency). As wavelength gets shorter, frequency gets higher.</p>
+
+    <div class="diagram-container">
+      <div class="diagram-label">📡 The Full Electromagnetic Spectrum</div>
+      <div class="em-bar">
+        <div class="em-seg" style="background:#8b00ff;font-size:10px">Radio</div>
+        <div class="em-seg" style="background:#6600cc;font-size:10px">Micro<br>wave</div>
+        <div class="em-seg" style="background:#cc4400;font-size:10px">Infra<br>red</div>
+        <div class="em-seg" style="background:linear-gradient(to right,#ff0000,#ff7700,#ffff00,#00ff00,#0000ff,#4b0082,#8b00ff);flex:2;font-size:10px">Visible</div>
+        <div class="em-seg" style="background:#3300aa;font-size:10px">UV</div>
+        <div class="em-seg" style="background:#220066;font-size:10px">X-Ray</div>
+        <div class="em-seg" style="background:#110033;font-size:10px">Gamma</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:4px">
+        <span>← LONGER WAVELENGTH, LOWER FREQUENCY</span>
+        <span>SHORTER WAVELENGTH, HIGHER FREQUENCY →</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card card-accent">
+          <h3>Visible Light Spectrum</h3>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-labels">
+            <span>Red</span><span>Orange</span><span>Yellow</span><span>Green</span><span>Blue</span><span>Indigo</span><span>Violet</span>
+          </div>
+          <p style="margin-top:12px;font-size:14px">🌈 Mnemonic: <strong>ROY G BIV</strong><br>
+          Warm colours (red, orange) = longer wavelength, lower frequency<br>
+          Cool colours (violet) = shorter wavelength, higher frequency</p>
+        </div>
+      </div>
+      <div>
+        <div class="card card-purple">
+          <h3>Each Wave Type — Key Facts</h3>
+          <table>
+            <tr><th>Type</th><th>Key Use</th></tr>
+            <tr><td>Radio Waves</td><td>Radios, broadcasting</td></tr>
+            <tr><td>Microwaves</td><td>Microwave ovens, WiFi</td></tr>
+            <tr><td>Infrared</td><td>Heat sensing, remote controls</td></tr>
+            <tr><td>Visible</td><td>What your eyes detect</td></tr>
+            <tr><td>UV</td><td>Causes sunburn, sterilization</td></tr>
+            <tr><td>X-Ray</td><td>Medical imaging (bone scans)</td></tr>
+            <tr><td>Gamma</td><td>Cancer treatment, nuclear</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <h3>Dispersion — Why Rainbows Exist</h3>
+      <p>When white light passes through a <strong>prism</strong> (or water droplets), it splits into the visible spectrum. This is because each colour has a slightly different frequency, and therefore refracts by a different amount. Shorter wavelengths (violet) refract more; longer wavelengths (red) refract less.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: REFLECTION -->
+<!-- ============================================================ -->
+<section id="reflection" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title" style="color:var(--accent4)">Reflection &amp; Plane Mirrors</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card card-yellow">
+          <h3>Laws of Reflection</h3>
+          <ol class="steps">
+            <li>The incident ray, reflected ray, and normal <strong>all lie on the same plane</strong></li>
+            <li>The <strong>angle of reflection = angle of incidence</strong> (i = r)</li>
+          </ol>
+          <div class="formula">∠i = ∠r</div>
+          <p style="font-size:13px;margin-top:8px">⚠️ Angles are ALWAYS measured from the <strong>normal</strong> (the perpendicular line to the surface), NOT from the surface itself!</p>
+        </div>
+
+        <div class="card card-accent">
+          <h3>Key Terms</h3>
+          <table>
+            <tr><th>Term</th><th>Definition</th></tr>
+            <tr><td><strong>Incident Ray</strong></td><td>Light ray travelling toward the mirror</td></tr>
+            <tr><td><strong>Normal</strong></td><td>Line perpendicular (90°) to the surface at the point of contact</td></tr>
+            <tr><td><strong>Reflected Ray</strong></td><td>Light ray bouncing back off the surface</td></tr>
+            <tr><td><strong>Angle of Incidence (i)</strong></td><td>Angle between incident ray and normal</td></tr>
+            <tr><td><strong>Angle of Reflection (r)</strong></td><td>Angle between reflected ray and normal</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="diagram-container">
+          <div class="diagram-label">📐 Reflection Diagram — How to Draw It</div>
+          <svg viewBox="0 0 360 260" style="width:100%;height:auto">
+            <!-- Mirror surface -->
+            <line x1="20" y1="200" x2="340" y2="200" stroke="#5b8cf0" stroke-width="3"/>
+            <!-- Hatch marks on mirror back -->
+            <line x1="40" y1="200" x2="30" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="70" y1="200" x2="60" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="100" y1="200" x2="90" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="130" y1="200" x2="120" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="160" y1="200" x2="150" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="190" y1="200" x2="180" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="220" y1="200" x2="210" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="250" y1="200" x2="240" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="280" y1="200" x2="270" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="310" y1="200" x2="300" y2="215" stroke="#5b8cf0" stroke-width="1.5"/>
+            <!-- Normal line (dashed) -->
+            <line x1="180" y1="30" x2="180" y2="200" stroke="#a0a8c0" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="190" y="50" fill="#a0a8c0" font-size="12">Normal</text>
+            <!-- Incident ray -->
+            <line x1="60" y1="60" x2="180" y2="200" stroke="#f0c45b" stroke-width="2.5" marker-end="url(#arrowY)"/>
+            <text x="60" y="90" fill="#f0c45b" font-size="12">Incident Ray</text>
+            <!-- Reflected ray -->
+            <line x1="180" y1="200" x2="300" y2="60" stroke="#5bf0c4" stroke-width="2.5" marker-end="url(#arrowG)"/>
+            <text x="238" y="90" fill="#5bf0c4" font-size="12">Reflected Ray</text>
+            <!-- Angle i arc -->
+            <path d="M 165,175 A 30,30 0 0,1 148,165" stroke="#f0c45b" fill="none" stroke-width="1.5"/>
+            <text x="130" y="170" fill="#f0c45b" font-size="13" font-weight="bold">i</text>
+            <!-- Angle r arc -->
+            <path d="M 195,175 A 30,30 0 0,0 212,165" stroke="#5bf0c4" fill="none" stroke-width="1.5"/>
+            <text x="213" y="170" fill="#5bf0c4" font-size="13" font-weight="bold">r</text>
+            <!-- Labels -->
+            <text x="70" y="230" fill="#5b8cf0" font-size="12" font-weight="bold">MIRROR SURFACE</text>
+            <!-- Point of incidence -->
+            <circle cx="180" cy="200" r="4" fill="#f05b8c"/>
+            <!-- Arrow markers -->
+            <defs>
+              <marker id="arrowY" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#f0c45b"/>
+              </marker>
+              <marker id="arrowG" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#5bf0c4"/>
+              </marker>
+            </defs>
+          </svg>
+          <p style="font-size:12px;color:var(--text2);text-align:center">i = angle of incidence, r = angle of reflection. Always i = r!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-red">
+      <h3>How to Draw a Plane Mirror Ray Diagram (Step by Step)</h3>
+      <ol class="steps">
+        <li>Draw the mirror (vertical line) with hatch marks on the non-reflecting back side. Draw your object and label point A (top) and point B (bottom).</li>
+        <li>From point A, draw a ray straight into the mirror at 90°. Since the angle of incidence = 0°, the reflected ray goes straight back the same way.</li>
+        <li>From point A, draw a second ray at any angle to the mirror. Draw the normal at the point of contact. Measure the angle of incidence (i). Draw the reflected ray at the same angle on the other side of the normal.</li>
+        <li>Extend both reflected rays backward behind the mirror with <strong>dashed lines</strong>. Where they meet = image point Aᵢ.</li>
+        <li>Repeat for point B. Draw the complete image between Aᵢ and Bᵢ.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-green">
+        <h3>Image in a Plane Mirror — SALT Characteristics</h3>
+        <div class="salt-grid">
+          <div class="salt-item"><div class="salt-letter">S</div><div class="salt-word">Size</div><div class="salt-options">Same size</div></div>
+          <div class="salt-item"><div class="salt-letter">A</div><div class="salt-word">Attitude</div><div class="salt-options">Upright</div></div>
+          <div class="salt-item"><div class="salt-letter">L</div><div class="salt-word">Location</div><div class="salt-options">Same distance behind mirror</div></div>
+          <div class="salt-item"><div class="salt-letter">T</div><div class="salt-word">Type</div><div class="salt-options">Virtual</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--text2)">The key principle: <strong>object distance = image distance (dₒ = dᵢ)</strong></p>
+      </div>
+      <div class="card card-accent">
+        <h3>Real vs. Virtual Images</h3>
+        <table>
+          <tr><th></th><th>Real Image</th><th>Virtual Image</th></tr>
+          <tr><td>Light rays</td><td>Actually meet</td><td>Appear to meet (extended back)</td></tr>
+          <tr><td>Can project on screen?</td><td class="pos">Yes</td><td class="neg">No</td></tr>
+          <tr><td>Location</td><td>In front of mirror</td><td>Behind mirror</td></tr>
+          <tr><td>Example</td><td>Movie projector screen</td><td>Plane mirror reflection</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--surface2)">
+      <h3>SALT — The Acronym You MUST Know</h3>
+      <div class="salt-grid">
+        <div class="salt-item"><div class="salt-letter" style="color:var(--accent2)">S</div><div class="salt-word">Size</div><div class="salt-options">Larger / Smaller / Same</div></div>
+        <div class="salt-item"><div class="salt-letter" style="color:var(--accent3)">A</div><div class="salt-word">Attitude</div><div class="salt-options">Upright / Inverted</div></div>
+        <div class="salt-item"><div class="salt-letter" style="color:var(--accent4)">L</div><div class="salt-word">Location</div><div class="salt-options">Closer / Farther / Same</div></div>
+        <div class="salt-item"><div class="salt-letter" style="color:var(--purple)">T</div><div class="salt-word">Type</div><div class="salt-options">Real / Virtual</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: MIRRORS -->
+<!-- ============================================================ -->
+<section id="mirrors" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title" style="color:var(--accent2)">Curved Mirrors</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card card-green">
+          <h3>Concave Mirror (Converging)</h3>
+          <ul>
+            <li>Reflective surface is on the <strong>"caved in"</strong> (inner/concave) side</li>
+            <li>Also called a <strong>converging mirror</strong></li>
+            <li><strong>Real applications:</strong> Reflecting telescopes, makeup mirrors, car headlights</li>
+          </ul>
+          <div class="diagram-container" style="padding:12px;margin-top:12px">
+            <div class="diagram-label">Concave Mirror — Key Parts</div>
+            <svg viewBox="0 0 360 200" style="width:100%;height:auto">
+              <defs>
+                <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L8,3 z" fill="#f0c45b"/>
+                </marker>
+              </defs>
+              <!-- Principal axis -->
+              <line x1="30" y1="100" x2="330" y2="100" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="4,3"/>
+              <text x="335" y="104" fill="#a0a8c0" font-size="10">PA</text>
+              <!-- Concave mirror arc -->
+              <path d="M 280,20 Q 310,100 280,180" stroke="#5b8cf0" stroke-width="3" fill="none"/>
+              <!-- hatch marks -->
+              <line x1="280" y1="20" x2="295" y2="15" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="282" y1="45" x2="297" y2="38" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="284" y1="70" x2="300" y2="65" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="286" y1="95" x2="302" y2="92" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="286" y1="115" x2="302" y2="118" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="284" y1="140" x2="300" y2="145" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="282" y1="160" x2="297" y2="168" stroke="#5b8cf0" stroke-width="1.5"/>
+              <!-- V (vertex) -->
+              <circle cx="286" cy="100" r="4" fill="#5b8cf0"/>
+              <text x="290" y="95" fill="#5b8cf0" font-size="11" font-weight="bold">V</text>
+              <!-- F focal point -->
+              <circle cx="180" cy="100" r="5" fill="#f0c45b"/>
+              <text x="183" y="93" fill="#f0c45b" font-size="11" font-weight="bold">F</text>
+              <!-- C centre of curvature -->
+              <circle cx="80" cy="100" r="5" fill="#5bf0c4"/>
+              <text x="83" y="93" fill="#5bf0c4" font-size="11" font-weight="bold">C</text>
+              <!-- f label -->
+              <line x1="180" y1="115" x2="286" y2="115" stroke="#f0c45b" stroke-width="1"/>
+              <text x="220" y="130" fill="#f0c45b" font-size="10">focal length (f)</text>
+              <!-- 2f label -->
+              <line x1="80" y1="125" x2="286" y2="125" stroke="#5bf0c4" stroke-width="1"/>
+              <text x="145" y="142" fill="#5bf0c4" font-size="10">2f</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card card-red">
+          <h3>Convex Mirror (Diverging)</h3>
+          <ul>
+            <li>Reflective surface <strong>bulges outward</strong></li>
+            <li>Also called a <strong>diverging mirror</strong></li>
+            <li>F and C are located <strong>behind the mirror</strong></li>
+            <li><strong>Real applications:</strong> Rear-view mirrors, security mirrors, store aisle mirrors</li>
+          </ul>
+          <div class="diagram-container" style="padding:12px;margin-top:12px">
+            <div class="diagram-label">Convex Mirror — Key Parts (F and C are virtual, behind mirror)</div>
+            <svg viewBox="0 0 360 200" style="width:100%;height:auto">
+              <!-- Principal axis -->
+              <line x1="30" y1="100" x2="330" y2="100" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="4,3"/>
+              <text x="335" y="104" fill="#a0a8c0" font-size="10">PA</text>
+              <!-- Convex mirror arc (bulges left) -->
+              <path d="M 100,20 Q 70,100 100,180" stroke="#5b8cf0" stroke-width="3" fill="none"/>
+              <!-- hatch marks (on the right side) -->
+              <line x1="100" y1="20" x2="115" y2="13" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="98" y1="45" x2="113" y2="38" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="93" y1="70" x2="107" y2="62" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="92" y1="95" x2="107" y2="90" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="92" y1="115" x2="107" y2="120" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="93" y1="140" x2="108" y2="148" stroke="#5b8cf0" stroke-width="1.5"/>
+              <line x1="98" y1="162" x2="113" y2="170" stroke="#5b8cf0" stroke-width="1.5"/>
+              <!-- V (vertex) -->
+              <circle cx="92" cy="100" r="4" fill="#5b8cf0"/>
+              <text x="76" y="93" fill="#5b8cf0" font-size="11" font-weight="bold">V</text>
+              <!-- F focal point (behind mirror - dashed) -->
+              <circle cx="200" cy="100" r="5" fill="none" stroke="#f0c45b" stroke-width="2" stroke-dasharray="3,2"/>
+              <text x="204" y="93" fill="#f0c45b" font-size="11" font-weight="bold">F</text>
+              <!-- C centre of curvature (behind mirror - dashed) -->
+              <circle cx="310" cy="100" r="5" fill="none" stroke="#5bf0c4" stroke-width="2" stroke-dasharray="3,2"/>
+              <text x="314" y="93" fill="#5bf0c4" font-size="11" font-weight="bold">C</text>
+              <!-- dashed zone label -->
+              <text x="130" y="175" fill="#a0a8c0" font-size="10">← BEHIND MIRROR (virtual) →</text>
+              <!-- vertical dashed line at mirror -->
+              <line x1="92" y1="20" x2="92" y2="180" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="3,2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-accent">
+      <h3>Rules for Drawing Concave Mirror Ray Diagrams</h3>
+      <ol class="steps">
+        <li><strong>Ray 1 — Parallel to PA:</strong> Draw from top of object, parallel to principal axis → hits mirror → reflects back through F.</li>
+        <li><strong>Ray 2 — Through F:</strong> Draw from top of object through F → hits mirror → reflects back parallel to the principal axis.</li>
+        <li><strong>Ray 3 — Through C:</strong> Draw from top of object through C → hits mirror → reflects straight back on itself through C.</li>
+        <li><strong>Find Image:</strong> The image forms where all 3 reflected rays intersect. If they don't meet in front, extend with dashed lines behind the mirror (virtual image).</li>
+      </ol>
+      <div class="warning-box">If all 3 rays don't meet at the same point, you drew one incorrectly!</div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>Rules for Drawing Convex Mirror Ray Diagrams</h3>
+      <ol class="steps">
+        <li><strong>Ray 1 — Parallel to PA:</strong> From top of object, parallel to PA → hits mirror → reflected ray extends backward through F (behind mirror). Draw dashed.</li>
+        <li><strong>Ray 2 — Aimed at F:</strong> From top of object aimed at F → hits mirror → reflected ray goes parallel to PA. Extend reflected ray behind mirror.</li>
+        <li><strong>Ray 3 — Aimed at C:</strong> From top of object aimed at C → hits mirror → reflects straight back. Extend dashed behind mirror.</li>
+        <li><strong>Find Image:</strong> Extend reflected rays behind mirror with dashed lines. Where they meet = virtual image (always smaller, upright, behind mirror).</li>
+      </ol>
+    </div>
+
+    <h4 style="font-size:20px;margin:24px 0 16px">📊 Complete Summary: Concave Mirror Cases</h4>
+    <div class="mirror-summary-grid">
+      <div class="mirror-case" style="border-left:3px solid var(--accent)">
+        <h5 style="color:var(--accent)">Object Beyond C (d &gt; 2f)</h5>
+        <div class="img-char">
+          <span class="badge badge-red">Smaller</span>
+          <span class="badge badge-red">Inverted</span>
+          <span class="badge badge-blue">Between C and F</span>
+          <span class="badge badge-blue">Real</span>
+        </div>
+        <p style="font-size:12px;margin-top:8px;color:var(--text2)">Image is on the same side as object, between C and F</p>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--accent3)">
+        <h5 style="color:var(--accent3)">Object at C (d = 2f)</h5>
+        <div class="img-char">
+          <span class="badge badge-yellow">Same Size</span>
+          <span class="badge badge-red">Inverted</span>
+          <span class="badge badge-blue">At C</span>
+          <span class="badge badge-blue">Real</span>
+        </div>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--accent4)">
+        <h5 style="color:var(--accent4)">Object Between C and F (f &lt; d &lt; 2f)</h5>
+        <div class="img-char">
+          <span class="badge badge-green">Larger</span>
+          <span class="badge badge-red">Inverted</span>
+          <span class="badge badge-blue">Beyond C</span>
+          <span class="badge badge-blue">Real</span>
+        </div>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--purple)">
+        <h5 style="color:var(--purple)">Object at F</h5>
+        <div class="img-char">
+          <span class="badge badge-yellow">No Image Forms</span>
+          <span class="badge badge-blue">Real</span>
+        </div>
+        <p style="font-size:12px;margin-top:8px;color:var(--text2)">Reflected rays are parallel — no intersection point</p>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--accent2)">
+        <h5 style="color:var(--accent2)">Object Between F and Mirror (d &lt; f)</h5>
+        <div class="img-char">
+          <span class="badge badge-green">Larger</span>
+          <span class="badge badge-green">Upright</span>
+          <span class="badge badge-purple">Behind Mirror</span>
+          <span class="badge badge-purple">Virtual</span>
+        </div>
+        <p style="font-size:12px;margin-top:8px;color:var(--text2)">Think: makeup mirror — magnified, upright reflection</p>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--orange)">
+        <h5 style="color:var(--orange)">Convex Mirror — ANY position</h5>
+        <div class="img-char">
+          <span class="badge badge-red">Smaller</span>
+          <span class="badge badge-green">Upright</span>
+          <span class="badge badge-purple">Between F and Mirror (behind)</span>
+          <span class="badge badge-purple">Virtual</span>
+        </div>
+        <p style="font-size:12px;margin-top:8px;color:var(--text2)">ALWAYS: Smaller, Upright, Virtual — no matter where the object is</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: REFRACTION -->
+<!-- ============================================================ -->
+<section id="refraction" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-title" style="color:var(--accent3)">Refraction</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card card-green">
+          <h3>What is Refraction?</h3>
+          <p>Refraction is the <strong>bending or change in direction of light</strong> when it travels from one medium into another. This happens because light changes speed when it enters a different medium.</p>
+          <div style="margin-top:14px">
+            <span class="badge badge-blue">Slows Down</span> → bends <strong>toward</strong> the normal (more dense medium)<br><br>
+            <span class="badge badge-green">Speeds Up</span> → bends <strong>away</strong> from the normal (less dense medium)
+          </div>
+          <div class="formula" style="margin-top:14px">c = 3.0 × 10⁸ m/s<small>Speed of light in a vacuum</small></div>
+        </div>
+
+        <div class="card card-accent">
+          <h3>Index of Refraction (n)</h3>
+          <p>Indicates how much a medium <em>slows down</em> light. The larger n is, the more light slows down.</p>
+          <div class="formula">n = c / v<small>n = index of refraction (no units!) | c = speed in vacuum | v = speed in medium</small></div>
+          <div class="formula">n = sin i / sin R<small>i = angle of incidence | R = angle of refraction</small></div>
+          <div class="highlight-box">
+            <strong>n is ALWAYS greater than 1</strong> because light always moves faster in a vacuum than in any medium. No exceptions!
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="diagram-container">
+          <div class="diagram-label">🔀 Refraction Diagram — Fast to Slow (bends toward normal)</div>
+          <svg viewBox="0 0 360 280" style="width:100%;height:auto">
+            <defs>
+              <marker id="arrW" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="white"/>
+              </marker>
+              <marker id="arrY2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#f0c45b"/>
+              </marker>
+              <marker id="arrG2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#5bf0c4"/>
+              </marker>
+            </defs>
+            <!-- Medium 1 (air - top) -->
+            <rect x="0" y="0" width="360" height="140" fill="rgba(91,140,240,0.05)" rx="0"/>
+            <text x="10" y="30" fill="#5b8cf0" font-size="12" font-weight="bold">AIR (less dense, faster)</text>
+            <!-- Medium 2 (water - bottom) -->
+            <rect x="0" y="140" width="360" height="140" fill="rgba(91,240,196,0.08)" rx="0"/>
+            <text x="10" y="260" fill="#5bf0c4" font-size="12" font-weight="bold">WATER (more dense, slower)</text>
+            <!-- Boundary line -->
+            <line x1="0" y1="140" x2="360" y2="140" stroke="#a0a8c0" stroke-width="2"/>
+            <text x="250" y="136" fill="#a0a8c0" font-size="11">boundary</text>
+            <!-- Normal line -->
+            <line x1="180" y1="20" x2="180" y2="260" stroke="#a0a8c0" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="186" y="40" fill="#a0a8c0" font-size="11">Normal</text>
+            <!-- Incident ray -->
+            <line x1="70" y1="30" x2="180" y2="140" stroke="#f0c45b" stroke-width="2.5" marker-end="url(#arrY2)"/>
+            <text x="55" y="60" fill="#f0c45b" font-size="11">Incident ray</text>
+            <!-- Refracted ray (bends toward normal in denser medium) -->
+            <line x1="180" y1="140" x2="230" y2="260" stroke="#5bf0c4" stroke-width="2.5" marker-end="url(#arrG2)"/>
+            <text x="232" y="230" fill="#5bf0c4" font-size="11">Refracted ray</text>
+            <!-- Angle i label -->
+            <text x="138" y="120" fill="#f0c45b" font-size="13" font-weight="bold">i</text>
+            <!-- Angle R label -->
+            <text x="190" y="180" fill="#5bf0c4" font-size="13" font-weight="bold">R</text>
+            <!-- Direction labels -->
+            <text x="80" y="260" fill="#a0a8c0" font-size="10">← bends TOWARD normal (slows down)</text>
+          </svg>
+        </div>
+
+        <div class="diagram-container" style="margin-top:12px">
+          <div class="diagram-label">📖 Common Index of Refraction Values</div>
+          <table>
+            <tr><th>Medium</th><th>n</th><th>Speed of Light</th></tr>
+            <tr><td>Vacuum</td><td class="pos">1.00</td><td>3.00 × 10⁸ m/s</td></tr>
+            <tr><td>Air</td><td class="pos">~1.00</td><td>~3.00 × 10⁸ m/s</td></tr>
+            <tr><td>Water</td><td>1.33</td><td>2.26 × 10⁸ m/s</td></tr>
+            <tr><td>Glass (typical)</td><td>1.50</td><td>2.00 × 10⁸ m/s</td></tr>
+            <tr><td>Quartz</td><td>1.46</td><td>2.05 × 10⁸ m/s</td></tr>
+            <tr><td>Diamond</td><td class="neg">2.42</td><td>1.24 × 10⁸ m/s</td></tr>
+          </table>
+          <p style="font-size:12px;color:var(--text2);margin-top:8px">Higher n = more the medium slows light = more it bends</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>Snell's Law</h3>
+      <div class="formula">n₁ sin i = n₂ sin R<small>n₁ = index of refraction of medium 1 | n₂ = index of refraction of medium 2 | i = angle of incidence | R = angle of refraction</small></div>
+      <div class="qcheck">
+        <div class="qcheck-q">Example: What is the index of refraction for diamond if light at 25° refracts at 10°?</div>
+        <div class="qcheck-a">n = sin i / sin R = sin 25° / sin 10° = 0.4226 / 0.1736 ≈ 2.43 ✓</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-accent">
+        <h3>Applications of Refraction</h3>
+        <h4>1. Apparent Depth</h4>
+        <p style="font-size:14px">Objects underwater appear <em>shallower</em> and shifted from where they actually are. Light bends as it moves from water to air, so your eye traces it back in a straight line to the wrong location. This is why you should NOT aim a spear directly at a fish — it's actually somewhere else!</p>
+        <h4 style="margin-top:14px">2. Dispersion</h4>
+        <p style="font-size:14px">White light splits into colours (like a rainbow) when passing through a prism or water. Each wavelength refracts a slightly different amount. Shorter λ (violet) refracts more; longer λ (red) refracts less.</p>
+      </div>
+      <div class="card card-purple">
+        <h3>The Rules of Refraction (Summary)</h3>
+        <ol style="font-size:14px">
+          <li style="margin-bottom:10px">The incident ray, refracted ray, and normal all lie in the <strong>same plane</strong></li>
+          <li style="margin-bottom:10px">When light <strong>slows down</strong> in the second medium → bends <strong>toward</strong> the normal (going into denser medium)</li>
+          <li style="margin-bottom:10px">When light <strong>speeds up</strong> in the second medium → bends <strong>away</strong> from the normal (going into less dense medium)</li>
+          <li>Light speeds up in less dense media (like air) and slows down in more dense media (like water, glass)</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: TOTAL INTERNAL REFLECTION -->
+<!-- ============================================================ -->
+<section id="tir" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <div class="section-title" style="color:var(--purple)">Total Internal Reflection &amp; Critical Angle</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card card-purple">
+          <h3>Partial Reflection &amp; Refraction</h3>
+          <p>When light hits a boundary between two media, <em>some</em> light reflects and <em>some</em> refracts. How much of each depends on the angle:</p>
+          <ul style="margin-top:10px;font-size:14px">
+            <li>Large angle of incidence → most light <strong>reflects</strong></li>
+            <li>Small angle of incidence → most light <strong>refracts</strong></li>
+          </ul>
+          <p style="margin-top:10px;font-size:14px"><em>Example: Looking through a window — you see both the view AND your reflection at the same time!</em></p>
+        </div>
+
+        <div class="card card-accent">
+          <h3>Critical Angle (θc)</h3>
+          <p style="font-size:14px">When light travels from a <strong>slow (dense) medium to a fast (less dense) medium</strong>:</p>
+          <ul style="font-size:14px;margin-top:10px">
+            <li>As angle of incidence increases, the angle of refraction increases even faster</li>
+            <li>At the <strong>critical angle</strong>, the refracted ray is at exactly 90° — it travels along the boundary</li>
+            <li>Above the critical angle → <strong>Total Internal Reflection</strong></li>
+          </ul>
+          <div class="formula">sin θc = n₂ / n₁<small>Where n₁ > n₂ (light going from denser to less dense)</small></div>
+          <p style="font-size:13px;color:var(--accent4)">Glass has a critical angle of about 41.1°</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="diagram-container">
+          <div class="diagram-label">Critical Angle and Total Internal Reflection</div>
+          <svg viewBox="0 0 360 300" style="width:100%;height:auto">
+            <defs>
+              <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#5b8cf0"/>
+              </marker>
+              <marker id="arrP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#bf6bff"/>
+              </marker>
+              <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#f05b8c"/>
+              </marker>
+            </defs>
+            <!-- Air (top - less dense) -->
+            <rect x="0" y="0" width="360" height="140" fill="rgba(91,140,240,0.04)"/>
+            <text x="8" y="22" fill="#5b8cf0" font-size="11">AIR (less dense)</text>
+            <!-- Water (bottom - more dense) -->
+            <rect x="0" y="140" width="360" height="160" fill="rgba(91,240,196,0.07)"/>
+            <text x="8" y="290" fill="#5bf0c4" font-size="11">WATER (more dense)</text>
+            <!-- Boundary -->
+            <line x1="0" y1="140" x2="360" y2="140" stroke="#a0a8c0" stroke-width="2"/>
+
+            <!-- Case A: small angle - refracts -->
+            <text x="15" y="58" fill="#5b8cf0" font-size="10" font-weight="bold">A) Refracts</text>
+            <line x1="30" y1="250" x2="70" y2="140" stroke="#5b8cf0" stroke-width="2" marker-end="url(#arrB)"/>
+            <line x1="70" y1="140" x2="50" y2="60" stroke="#5b8cf0" stroke-width="2" marker-end="url(#arrB)"/>
+            <line x1="70" y1="140" x2="90" y2="110" stroke="#5b8cf0" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+            <!-- Case B: at critical angle -->
+            <text x="130" y="58" fill="#bf6bff" font-size="10" font-weight="bold">B) Critical Angle</text>
+            <line x1="110" y1="250" x2="175" y2="140" stroke="#bf6bff" stroke-width="2" marker-end="url(#arrP)"/>
+            <line x1="175" y1="140" x2="340" y2="140" stroke="#bf6bff" stroke-width="2" marker-end="url(#arrP)"/>
+            <text x="270" y="130" fill="#bf6bff" font-size="10">90° refraction</text>
+            <line x1="175" y1="140" x2="195" y2="110" stroke="#bf6bff" stroke-width="1" stroke-dasharray="3,2"/>
+
+            <!-- Case C: total internal reflection -->
+            <text x="250" y="105" fill="#f05b8c" font-size="10" font-weight="bold">C) TIR!</text>
+            <line x1="230" y1="250" x2="290" y2="140" stroke="#f05b8c" stroke-width="2" marker-end="url(#arrR)"/>
+            <line x1="290" y1="140" x2="350" y2="250" stroke="#f05b8c" stroke-width="2" marker-end="url(#arrR)"/>
+            <text x="295" y="200" fill="#f05b8c" font-size="10">Reflects back!</text>
+
+            <!-- Normal lines -->
+            <line x1="70" y1="100" x2="70" y2="180" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="175" y1="100" x2="175" y2="180" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="290" y1="100" x2="290" y2="180" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="3,2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-red">
+      <h3>Total Internal Reflection (TIR) — 2 Conditions (BOTH required)</h3>
+      <div class="grid-2" style="margin-top:12px">
+        <div style="background:var(--surface2);border-radius:8px;padding:14px;text-align:center">
+          <div style="font-size:32px;margin-bottom:8px">1️⃣</div>
+          <div style="font-weight:700;margin-bottom:6px">Light travels from SLOWER to FASTER medium</div>
+          <div style="font-size:13px;color:var(--text2)">i.e., from a denser medium (water) to a less dense medium (air)</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:8px;padding:14px;text-align:center">
+          <div style="font-size:32px;margin-bottom:8px">2️⃣</div>
+          <div style="font-weight:700;margin-bottom:6px">Angle of incidence &gt; Critical Angle</div>
+          <div style="font-size:13px;color:var(--text2)">Once past the critical angle, NO light escapes — it all reflects back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-green">
+        <h3>Fibre Optics</h3>
+        <p style="font-size:14px">Fibre optics uses TIR to transmit data as light through glass cables:</p>
+        <ul style="font-size:14px;margin-top:10px">
+          <li>Data is converted into light pulses</li>
+          <li>Light bounces along the cable via TIR — <em>it cannot escape</em></li>
+          <li>The cable has a small critical angle so any light entering will exceed it</li>
+          <li>Used in phones, internet, TVs, and medical devices (endoscopes)</li>
+        </ul>
+      </div>
+      <div class="card card-accent">
+        <h3>Triangular Prisms</h3>
+        <ul style="font-size:14px">
+          <li>Glass prisms have a critical angle of <strong>41.1°</strong></li>
+          <li>Reflect nearly <strong>100%</strong> of light internally (better than mirrors which absorb some)</li>
+          <li>Emergent ray can be deflected 90° or 180° depending on prism placement</li>
+          <li>Used in <strong>periscopes</strong> and <strong>binoculars</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: LENSES -->
+<!-- ============================================================ -->
+<section id="lenses" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div>
+        <div class="section-title" style="color:var(--accent4)">Lenses &amp; Ray Diagrams</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-green">
+        <h3>Converging (Convex) Lens</h3>
+        <ul>
+          <li><strong>Thickest in the middle</strong>, thinnest at edges</li>
+          <li>Makes parallel light rays <strong>come together</strong> (converge) at the focal point</li>
+          <li>Can magnify (make things look larger)</li>
+          <li>f is <span class="badge badge-green">POSITIVE</span></li>
+        </ul>
+        <div class="diagram-container" style="padding:12px;margin-top:12px">
+          <svg viewBox="0 0 300 120" style="width:100%;height:auto">
+            <!-- Principal axis -->
+            <line x1="10" y1="60" x2="290" y2="60" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Lens shape (convex) -->
+            <path d="M 140,10 Q 170,60 140,110" stroke="#5bf0c4" stroke-width="2.5" fill="rgba(91,240,196,0.1)"/>
+            <path d="M 160,10 Q 130,60 160,110" stroke="#5bf0c4" stroke-width="2.5" fill="rgba(91,240,196,0.1)"/>
+            <!-- F and F' -->
+            <circle cx="90" cy="60" r="4" fill="#f0c45b"/>
+            <text x="92" y="50" fill="#f0c45b" font-size="10" font-weight="bold">F</text>
+            <circle cx="210" cy="60" r="4" fill="#f0c45b"/>
+            <text x="213" y="50" fill="#f0c45b" font-size="10" font-weight="bold">F'</text>
+            <!-- 2F and 2F' -->
+            <circle cx="40" cy="60" r="3" fill="#5b8cf0"/>
+            <text x="30" y="50" fill="#5b8cf0" font-size="9">2F</text>
+            <circle cx="260" cy="60" r="3" fill="#5b8cf0"/>
+            <text x="254" y="50" fill="#5b8cf0" font-size="9">2F'</text>
+            <!-- O (optical centre) -->
+            <circle cx="150" cy="60" r="3" fill="white"/>
+            <text x="154" y="75" fill="white" font-size="10">O</text>
+            <!-- Rays -->
+            <line x1="10" y1="35" x2="150" y2="35" stroke="#f05b8c" stroke-width="1.5"/>
+            <line x1="150" y1="35" x2="210" y2="60" stroke="#f05b8c" stroke-width="1.5"/>
+            <line x1="210" y1="60" x2="270" y2="78" stroke="#f05b8c" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <line x1="10" y1="60" x2="150" y2="60" stroke="#bf6bff" stroke-width="1.5"/>
+            <line x1="150" y1="60" x2="280" y2="60" stroke="#bf6bff" stroke-width="1.5"/>
+            <line x1="10" y1="80" x2="150" y2="80" stroke="#f0c45b" stroke-width="1.5"/>
+            <line x1="150" y1="80" x2="210" y2="60" stroke="#f0c45b" stroke-width="1.5"/>
+            <line x1="210" y1="60" x2="270" y2="45" stroke="#f0c45b" stroke-width="1.5" stroke-dasharray="3,2"/>
+          </svg>
+          <p style="font-size:11px;color:var(--text2);text-align:center">Parallel rays converge at F'</p>
+        </div>
+      </div>
+
+      <div class="card card-red">
+        <h3>Diverging (Concave) Lens</h3>
+        <ul>
+          <li><strong>Thinnest in the middle</strong>, thickest at edges</li>
+          <li>Makes parallel light rays <strong>spread apart</strong> (diverge)</li>
+          <li>Always makes things look smaller (minifies)</li>
+          <li>f is <span class="badge badge-red">NEGATIVE</span></li>
+        </ul>
+        <div class="diagram-container" style="padding:12px;margin-top:12px">
+          <svg viewBox="0 0 300 120" style="width:100%;height:auto">
+            <!-- Principal axis -->
+            <line x1="10" y1="60" x2="290" y2="60" stroke="#a0a8c0" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Lens shape (concave) -->
+            <path d="M 130,10 Q 155,60 130,110" stroke="#f05b8c" stroke-width="2.5" fill="rgba(240,91,140,0.08)"/>
+            <path d="M 170,10 Q 145,60 170,110" stroke="#f05b8c" stroke-width="2.5" fill="rgba(240,91,140,0.08)"/>
+            <!-- F and F' (virtual, on object side) -->
+            <circle cx="90" cy="60" r="4" fill="#f0c45b" opacity="0.6"/>
+            <text x="92" y="50" fill="#f0c45b" font-size="10" font-weight="bold">F'</text>
+            <circle cx="210" cy="60" r="4" fill="#f0c45b" opacity="0.6"/>
+            <text x="213" y="50" fill="#f0c45b" font-size="10" font-weight="bold">F</text>
+            <!-- O -->
+            <circle cx="150" cy="60" r="3" fill="white"/>
+            <text x="154" y="75" fill="white" font-size="10">O</text>
+            <!-- Rays diverging -->
+            <line x1="10" y1="30" x2="150" y2="30" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="150" y1="30" x2="280" y2="65" stroke="#5b8cf0" stroke-width="1.5"/>
+            <line x1="150" y1="30" x2="90" y2="60" stroke="#5b8cf0" stroke-width="1" stroke-dasharray="3,2"/>
+            <line x1="10" y1="60" x2="150" y2="60" stroke="#bf6bff" stroke-width="1.5"/>
+            <line x1="150" y1="60" x2="280" y2="60" stroke="#bf6bff" stroke-width="1.5"/>
+            <line x1="10" y1="80" x2="150" y2="80" stroke="#5bf0c4" stroke-width="1.5"/>
+            <line x1="150" y1="80" x2="280" y2="55" stroke="#5bf0c4" stroke-width="1.5"/>
+            <line x1="150" y1="80" x2="90" y2="60" stroke="#5bf0c4" stroke-width="1" stroke-dasharray="3,2"/>
+          </svg>
+          <p style="font-size:11px;color:var(--text2);text-align:center">Parallel rays diverge — appear to come from F' (virtual)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-accent">
+      <h3>Lens Key Terms</h3>
+      <div class="grid-2">
+        <table>
+          <tr><th>Term</th><th>Definition</th></tr>
+          <tr><td><strong>Optical Centre (O)</strong></td><td>Centre of the lens</td></tr>
+          <tr><td><strong>Principal Axis</strong></td><td>Line through O, perpendicular to axis of symmetry</td></tr>
+          <tr><td><strong>Primary Focal Point (F)</strong></td><td>Where light from the other side appears to converge/diverge from</td></tr>
+          <tr><td><strong>Secondary Focal Point (F')</strong></td><td>On opposite side from F; equally spaced from O</td></tr>
+          <tr><td><strong>Focal Length (f)</strong></td><td>Distance from F to the lens</td></tr>
+        </table>
+        <div>
+          <p style="font-size:14px;margin-bottom:12px">Light refracts <strong>twice</strong> through a lens — once when entering, once when exiting.</p>
+          <div class="highlight-box">
+            F and F' are <strong>equally spaced</strong> from the optical centre on opposite sides. 2F is twice as far as F from the lens.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-yellow">
+      <h3>Rules for Converging Lens Ray Diagrams</h3>
+      <ol class="steps">
+        <li><strong>Ray 1 — Parallel to PA:</strong> Enters lens parallel → exits through F' on the other side</li>
+        <li><strong>Ray 2 — Through O:</strong> Travels through the optical centre → continues in the same straight direction (no bending)</li>
+        <li><strong>Ray 3 — Through F:</strong> Enters lens from the focal point side → exits parallel to the principal axis</li>
+        <li><strong>Find image:</strong> Where all 3 meet = image. If they diverge, extend backward with dashed lines (virtual image, same side as object)</li>
+      </ol>
+    </div>
+
+    <div class="card card-purple">
+      <h3>Rules for Diverging Lens Ray Diagrams</h3>
+      <ol class="steps">
+        <li><strong>Ray 1 — Parallel to PA:</strong> Enters parallel → exits as if coming from the <em>virtual</em> focal point F' on the object side (draw dashed)</li>
+        <li><strong>Ray 2 — Through O:</strong> Travels through the optical centre → continues straight</li>
+        <li><strong>Ray 3 — Aimed at opposite F:</strong> Directed toward F on the far side → exits parallel to the principal axis</li>
+        <li><strong>Find image:</strong> Extend the refracted rays <em>backward</em> until they meet = always virtual image</li>
+      </ol>
+    </div>
+
+    <h4 style="font-size:20px;margin:24px 0 16px">📊 Complete SALT Summary: Converging Lens</h4>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px">
+      <div class="mirror-case" style="border-left:3px solid var(--accent)">
+        <h5 style="color:var(--accent)">Object Beyond 2F (d > 2f)</h5>
+        <div class="img-char">
+          <span class="badge badge-red">Smaller</span>
+          <span class="badge badge-red">Inverted</span>
+          <span class="badge badge-blue">Between F and 2F</span>
+          <span class="badge badge-blue">Real</span>
+        </div>
+        <p style="font-size:12px;margin-top:6px;color:var(--text2)">Think: camera lens</p>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--accent3)">
+        <h5 style="color:var(--accent3)">Object Between 2F and F (f &lt; d &lt; 2f)</h5>
+        <div class="img-char">
+          <span class="badge badge-green">Larger</span>
+          <span class="badge badge-red">Inverted</span>
+          <span class="badge badge-blue">Beyond 2F</span>
+          <span class="badge badge-blue">Real</span>
+        </div>
+        <p style="font-size:12px;margin-top:6px;color:var(--text2)">Think: projector lens</p>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--purple)">
+        <h5 style="color:var(--purple)">Object Between F and Lens (d &lt; f)</h5>
+        <div class="img-char">
+          <span class="badge badge-green">Larger</span>
+          <span class="badge badge-green">Upright</span>
+          <span class="badge badge-purple">Same side as object</span>
+          <span class="badge badge-purple">Virtual</span>
+        </div>
+        <p style="font-size:12px;margin-top:6px;color:var(--text2)">Think: magnifying glass!</p>
+      </div>
+      <div class="mirror-case" style="border-left:3px solid var(--orange)">
+        <h5 style="color:var(--orange)">Diverging Lens — ANY position</h5>
+        <div class="img-char">
+          <span class="badge badge-red">Smaller</span>
+          <span class="badge badge-green">Upright</span>
+          <span class="badge badge-purple">Between F and Lens</span>
+          <span class="badge badge-purple">Virtual</span>
+        </div>
+        <p style="font-size:12px;margin-top:6px;color:var(--text2)">ALWAYS: Small, Upright, Virtual</p>
+      </div>
+    </div>
+
+    <div class="mnemonic">
+      <div class="phrase">SIR SIR LIR-in for LUV — SUV</div>
+      <div class="explain" style="margin-top:14px">
+        <strong style="color:white">Converging lens:</strong><br>
+        <strong>SIR</strong> (d &gt; 2f): Small, Inverted, Real<br>
+        <strong>SIR</strong> (d = 2f): Same size, Inverted, Real<br>
+        <strong>LIR</strong> (f &lt; d &lt; 2f): Large, Inverted, Real<br>
+        <strong>LUV</strong> (d &lt; f): Large, Upright, Virtual<br><br>
+        <strong style="color:white">Diverging lens:</strong><br>
+        <strong>SUV</strong>: Small, Upright, Virtual (always!)
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="qcheck">
+        <div class="qcheck-q">❓ Why does a diverging lens NEVER produce a real image?</div>
+        <div class="qcheck-a">Because the actual light rays never truly meet — they only appear to diverge from a virtual point. Real images require light rays to physically intersect.</div>
+      </div>
+      <div class="qcheck">
+        <div class="qcheck-q">❓ What lens is used in a movie projector?</div>
+        <div class="qcheck-a">A converging lens. The film is placed between F and 2F, producing a large, inverted, real image on the screen. The film is flipped upside down so the projected image appears right-side up.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: EQUATIONS -->
+<!-- ============================================================ -->
+<section id="equations" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div>
+        <div class="section-title" style="color:var(--accent2)">The Lens Equations</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card card-accent">
+          <h3>1. Thin Lens Equation</h3>
+          <div class="formula">1/f = 1/dₒ + 1/dᵢ<small>f = focal length | dₒ = object distance | dᵢ = image distance</small></div>
+          <p style="font-size:14px">Use this to find <strong>where</strong> the image forms (position).</p>
+        </div>
+
+        <div class="card card-green" style="margin-top:16px">
+          <h3>2. Magnification Equation</h3>
+          <div class="formula">m = hᵢ/hₒ = −dᵢ/dₒ<small>m = magnification | hᵢ = image height | hₒ = object height</small></div>
+          <p style="font-size:14px">Use this to find <strong>how big</strong> the image is and whether it's upright or inverted.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="card card-yellow">
+          <h3>Sign Convention — Critical for Getting Signs Right!</h3>
+          <table>
+            <tr><th>Variable</th><th class="pos">Positive (+)</th><th class="neg">Negative (−)</th></tr>
+            <tr><td><strong>f</strong> (focal length)</td><td class="pos">Converging lens</td><td class="neg">Diverging lens</td></tr>
+            <tr><td><strong>dₒ</strong> (object distance)</td><td class="pos">ALWAYS positive</td><td class="neg">NEVER negative</td></tr>
+            <tr><td><strong>dᵢ</strong> (image distance)</td><td class="pos">Real image (opposite side)</td><td class="neg">Virtual image (same side)</td></tr>
+            <tr><td><strong>m</strong> (magnification)</td><td class="pos">Upright image</td><td class="neg">Inverted image</td></tr>
+            <tr><td><strong>hₒ</strong> (object height)</td><td class="pos">Upright object</td><td class="neg">Inverted object</td></tr>
+            <tr><td><strong>hᵢ</strong> (image height)</td><td class="pos">Upright image</td><td class="neg">Inverted image</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-red">
+      <h3>Step-by-Step Problem Solving Method</h3>
+      <ol class="steps">
+        <li><strong>Identify what's given.</strong> Write out: f, dₒ, dᵢ, hₒ, hᵢ, m — with correct signs! Converging? f is positive. Virtual image? dᵢ is negative.</li>
+        <li><strong>Choose your equation.</strong> Finding position → thin lens equation. Finding size or orientation → magnification equation.</li>
+        <li><strong>Rearrange algebraically</strong> before plugging in numbers.</li>
+        <li><strong>Solve and label units</strong> (usually cm).</li>
+        <li><strong>Interpret the answer.</strong> Positive dᵢ = real. Negative dᵢ = virtual. |m| &gt; 1 = larger. Negative m = inverted.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card card-green">
+        <h3>Worked Example 1 — Converging Lens</h3>
+        <p style="font-size:13px;color:var(--text2)">Object 8.5 cm high placed 28 cm from a converging lens with f = 12 cm.</p>
+        <h4>a) Find image distance</h4>
+        <div class="formula" style="font-size:14px">1/12 = 1/28 + 1/dᵢ<br>1/dᵢ = 1/12 − 1/28 = 7/84 − 3/84 = 4/84<br>dᵢ = 21 cm ✓</div>
+        <p style="font-size:13px">dᵢ = +21 cm → real image (opposite side from object)</p>
+        <h4>b) Find image height</h4>
+        <div class="formula" style="font-size:14px">m = −dᵢ/dₒ = −21/28 = −0.75<br>hᵢ = m × hₒ = −0.75 × 8.5 = −6.4 cm</div>
+        <p style="font-size:13px">Negative → inverted. |6.4| &lt; 8.5 → smaller than object.</p>
+      </div>
+
+      <div class="card card-purple">
+        <h3>Worked Example 2 — Magnifying Glass</h3>
+        <p style="font-size:13px;color:var(--text2)">Lens held 2.00 cm above page, virtual image 3.60 cm away.</p>
+        <div class="formula" style="font-size:14px">dₒ = 2.00 cm, dᵢ = −3.60 cm (virtual)<br>1/f = 1/2.00 + 1/(−3.60)<br>1/f = 0.5 − 0.278 = 0.222<br>f = 4.5 cm</div>
+        <p style="font-size:13px">f = +4.5 cm → converging lens. Image is virtual (same side), magnified.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:12px">
+      <div class="card card-accent">
+        <h3>Worked Example 3 — Diverging Lens</h3>
+        <p style="font-size:13px;color:var(--text2)">Diverging lens, f = −14 cm. Virtual image of candle 7.0 cm in front.</p>
+        <div class="formula" style="font-size:14px">f = −14 cm, dᵢ = −7.0 cm<br>1/(−14) = 1/dₒ + 1/(−7)<br>1/dₒ = 1/(−14) + 1/7 = −1/14 + 2/14 = 1/14<br>dₒ = 14 cm</div>
+        <p style="font-size:13px">The candle is 14 cm in front of the lens.</p>
+      </div>
+      <div class="card card-yellow">
+        <h3>Worked Example 4 — Magnification</h3>
+        <p style="font-size:13px;color:var(--text2)">Pinecone 5.0 cm, real inverted image of height 15 cm.</p>
+        <div class="formula" style="font-size:14px">hₒ = 5.0 cm, hᵢ = −15 cm (inverted)<br>m = hᵢ/hₒ = −15/5.0 = −3.0</div>
+        <p style="font-size:13px">m = −3.0 → image is inverted (negative) and 3× bigger (|m|=3 &gt; 1)</p>
+      </div>
+    </div>
+
+    <div class="warning-box" style="margin-top:20px">
+      The most common mistakes: forgetting negative signs on dᵢ for virtual images, forgetting f is negative for diverging lenses, and mixing up dₒ and dᵢ in the formula.
+    </div>
+    <div class="warning-box" style="margin-top:8px">
+      Don't forget: a negative hᵢ means the image is inverted — you still use the number without the negative sign when stating the height!
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 9: THE EYE -->
+<!-- ============================================================ -->
+<section id="eye" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div>
+        <div class="section-title" style="color:var(--accent3)">The Human Eye &amp; Vision Defects</div>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <h3>How the Eye Works</h3>
+      <div class="grid-2">
+        <div>
+          <h4>Key Parts</h4>
+          <table style="font-size:13px">
+            <tr><th>Part</th><th>Function</th></tr>
+            <tr><td>Cornea</td><td>First refracts light entering the eye</td></tr>
+            <tr><td>Pupil</td><td>Opening that lets light in</td></tr>
+            <tr><td>Iris</td><td>Controls pupil size (more/less light)</td></tr>
+            <tr><td>Eye Lens</td><td>Further focuses light onto retina</td></tr>
+            <tr><td>Vitreous Humor</td><td>Gel-like fluid filling the eye</td></tr>
+            <tr><td>Retina</td><td>Detects light; contains rods &amp; cones</td></tr>
+            <tr><td>Optic Nerve</td><td>Sends signals to brain</td></tr>
+            <tr><td>Ciliary Muscles</td><td>Change lens shape to focus</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="highlight-box">
+            <strong>Rods</strong> — sensitive to brightness/dim light<br><br>
+            <strong>Cones</strong> — sensitive to colour<br><br>
+            <strong>Ciliary muscles</strong> change the shape of the lens so you can focus on objects at different distances (called accommodation)
+          </div>
+          <div class="highlight-box" style="margin-top:12px">
+            In <strong>dim light</strong>: iris makes pupil expand (more light in)<br>
+            In <strong>bright light</strong>: iris makes pupil contract (less light in)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h4 style="font-size:20px;margin:24px 0 16px">👁️ Vision Defects</h4>
+    <div class="grid-2">
+      <div class="card card-red">
+        <h3>Myopia (Near-Sightedness)</h3>
+        <table style="font-size:13px;margin-top:10px">
+          <tr><td><strong>Problem</strong></td><td>Eye is too long; light focuses in front of retina</td></tr>
+          <tr><td><strong>Symptom</strong></td><td>Cannot focus on distant objects</td></tr>
+          <tr><td><strong>Fix</strong></td><td><span class="badge badge-red">Diverging (concave) lens</span> or laser surgery</td></tr>
+        </table>
+      </div>
+      <div class="card card-blue" style="border-left:4px solid var(--accent)">
+        <h3>Hyperopia (Far-Sightedness)</h3>
+        <table style="font-size:13px;margin-top:10px">
+          <tr><td><strong>Problem</strong></td><td>Eye is too short; light focuses behind retina</td></tr>
+          <tr><td><strong>Symptom</strong></td><td>Cannot focus on nearby objects</td></tr>
+          <tr><td><strong>Fix</strong></td><td><span class="badge badge-green">Converging (convex) lens</span> or laser surgery</td></tr>
+        </table>
+      </div>
+      <div class="card card-yellow">
+        <h3>Presbyopia (Age-Related)</h3>
+        <table style="font-size:13px;margin-top:10px">
+          <tr><td><strong>Problem</strong></td><td>Lens thickens with age; ciliary muscles can't reshape it</td></tr>
+          <tr><td><strong>Symptom</strong></td><td>Blurry nearby objects</td></tr>
+          <tr><td><strong>Fix</strong></td><td><span class="badge badge-green">Converging lens</span> or surgery</td></tr>
+        </table>
+      </div>
+      <div class="card card-purple">
+        <h3>Astigmatism</h3>
+        <table style="font-size:13px;margin-top:10px">
+          <tr><td><strong>Problem</strong></td><td>Incorrectly shaped cornea (oval instead of round)</td></tr>
+          <tr><td><strong>Symptom</strong></td><td>Blurred or distorted vision</td></tr>
+          <tr><td><strong>Fix</strong></td><td><span class="badge badge-blue">Converging</span> or <span class="badge badge-red">diverging lens</span>, or surgery</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CHEAT SHEET -->
+<!-- ============================================================ -->
+<section id="cheatsheet" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">🔥</div>
+      <div>
+        <div class="section-title" style="color:var(--accent2)">Ultimate Cheat Sheet</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="background:rgba(91,140,240,0.08);border-color:var(--accent)">
+        <h3 style="color:var(--accent)">All Formulas</h3>
+        <div class="formula" style="font-size:15px;margin:8px 0">1/f = 1/dₒ + 1/dᵢ<small>Thin Lens Equation</small></div>
+        <div class="formula" style="font-size:15px;margin:8px 0">m = hᵢ/hₒ = −dᵢ/dₒ<small>Magnification</small></div>
+        <div class="formula" style="font-size:15px;margin:8px 0">n = c/v<small>Index of Refraction</small></div>
+        <div class="formula" style="font-size:15px;margin:8px 0">n = sin i / sin R<small>Snell's Law (single medium)</small></div>
+        <div class="formula" style="font-size:15px;margin:8px 0">n₁ sin i = n₂ sin R<small>Snell's Law (two media)</small></div>
+        <div class="formula" style="font-size:15px;margin:8px 0">dₒ = dᵢ<small>Plane Mirror</small></div>
+        <div class="formula" style="font-size:15px;margin:8px 0">c = 3.0 × 10⁸ m/s<small>Speed of light in vacuum</small></div>
+      </div>
+
+      <div class="card" style="background:rgba(91,240,196,0.05);border-color:var(--accent3)">
+        <h3 style="color:var(--accent3)">Quick Sign Rules</h3>
+        <div class="cheat-row"><div class="cheat-key">Converging lens</div><div class="cheat-val pos">f &gt; 0</div></div>
+        <div class="cheat-row"><div class="cheat-key">Diverging lens</div><div class="cheat-val neg">f &lt; 0</div></div>
+        <div class="cheat-row"><div class="cheat-key">Object distance dₒ</div><div class="cheat-val pos">ALWAYS +</div></div>
+        <div class="cheat-row"><div class="cheat-key">Real image dᵢ</div><div class="cheat-val pos">+ (opposite side)</div></div>
+        <div class="cheat-row"><div class="cheat-key">Virtual image dᵢ</div><div class="cheat-val neg">− (same side)</div></div>
+        <div class="cheat-row"><div class="cheat-key">Upright image</div><div class="cheat-val pos">m &gt; 0, hᵢ &gt; 0</div></div>
+        <div class="cheat-row"><div class="cheat-key">Inverted image</div><div class="cheat-val neg">m &lt; 0, hᵢ &lt; 0</div></div>
+        <div class="cheat-row"><div class="cheat-key">Larger image</div><div class="cheat-val pos">|m| &gt; 1</div></div>
+        <div class="cheat-row"><div class="cheat-key">Smaller image</div><div class="cheat-val neg">|m| &lt; 1</div></div>
+        <div class="cheat-row"><div class="cheat-key">n always</div><div class="cheat-val pos">&gt; 1 (no exceptions)</div></div>
+      </div>
+
+      <div class="card" style="background:rgba(240,91,140,0.05);border-color:var(--accent2)">
+        <h3 style="color:var(--accent2)">Key Rules to Remember</h3>
+        <div style="font-size:13px;line-height:2">
+          ✅ i = r always (law of reflection)<br>
+          ✅ Plane mirror: image same distance behind<br>
+          ✅ Plane mirror: always SALT = Same/Upright/Same/Virtual<br>
+          ✅ Concave mirror = converging<br>
+          ✅ Convex mirror = diverging (always SUV)<br>
+          ✅ Converging lens = convex (thicker middle)<br>
+          ✅ Diverging lens = concave (thinner middle)<br>
+          ✅ Diverging lens ALWAYS → SUV (small, upright, virtual)<br>
+          ✅ Denser medium = slower speed = bends toward normal<br>
+          ✅ TIR needs: slow→fast AND angle &gt; critical angle<br>
+          ✅ Angles measured from the NORMAL (not the surface!)<br>
+          ✅ Refraction index n &gt; 1 always<br>
+          ✅ Diamond has highest n (~2.42)<br>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card card-purple">
+        <h3>Refraction Rules — Bending Direction</h3>
+        <div style="font-size:14px;margin-top:10px">
+          <div style="background:var(--surface2);border-radius:8px;padding:12px;margin-bottom:10px">
+            <strong>Air → Water (slows down)</strong><br>
+            → Bends <span class="pos">TOWARD</span> the normal
+          </div>
+          <div style="background:var(--surface2);border-radius:8px;padding:12px">
+            <strong>Water → Air (speeds up)</strong><br>
+            → Bends <span class="neg">AWAY</span> from the normal
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:14px">
+          <strong>Memory trick:</strong> Think of the marching band analogy — when soldiers enter mud they slow down and turn toward the mud (normal). When they exit they speed up and turn away.
+        </div>
+      </div>
+
+      <div class="card card-yellow">
+        <h3>Vision Defects Quick Reference</h3>
+        <table style="font-size:13px">
+          <tr><th>Condition</th><th>Problem</th><th>Lens Fix</th></tr>
+          <tr><td>Myopia</td><td>Eye too long; focuses in front of retina</td><td class="neg">Diverging</td></tr>
+          <tr><td>Hyperopia</td><td>Eye too short; focuses behind retina</td><td class="pos">Converging</td></tr>
+          <tr><td>Presbyopia</td><td>Stiff lens (age); can't reshape</td><td class="pos">Converging</td></tr>
+          <tr><td>Astigmatism</td><td>Oval-shaped cornea</td><td>Either</td></tr>
+        </table>
+        <div class="highlight-box" style="margin-top:12px;font-size:13px">
+          <strong>Near-sighted = diverging fix | Far-sighted = converging fix</strong><br>
+          Think: near-sighted needs the lens to spread light out more (diverge) so it doesn't focus too soon.
+        </div>
+      </div>
+    </div>
+
+    <div class="mnemonic" style="margin-top:24px">
+      <div class="phrase">SALT — Size, Attitude, Location, Type</div>
+      <div class="explain">Use SALT to describe EVERY image. Never just say "real" — always give all four characteristics!</div>
+    </div>
+
+    <div style="background:var(--surface2);border-radius:12px;padding:24px;margin-top:24px">
+      <h3 style="margin-bottom:16px;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px">⚡ LAST MINUTE TIPS FOR TOMORROW</h3>
+      <div class="grid-3">
+        <div>
+          <strong style="color:var(--accent)">Ray Diagrams</strong>
+          <ul style="font-size:13px;margin-top:8px">
+            <li>Always draw 3 rays</li>
+            <li>Use a ruler — messy lines = wrong answer</li>
+            <li>Dashed lines = virtual (behind surface)</li>
+            <li>Label F, C (mirrors) or F, F', 2F, 2F' (lenses)</li>
+            <li>Image is where all 3 rays cross</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--accent3)">Equations</strong>
+          <ul style="font-size:13px;margin-top:8px">
+            <li>Write out all givens with signs FIRST</li>
+            <li>Check: is lens converging (+f) or diverging (−f)?</li>
+            <li>Is the image virtual (−dᵢ) or real (+dᵢ)?</li>
+            <li>|m| tells you the SIZE, sign tells you ORIENTATION</li>
+            <li>State answer with units (cm)</li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--accent4)">Common Errors</strong>
+          <ul style="font-size:13px;margin-top:8px">
+            <li>Measuring angles from surface not normal</li>
+            <li>Forgetting minus sign on dᵢ for virtual images</li>
+            <li>Forgetting minus sign on f for diverging lens</li>
+            <li>Saying image is "positive" instead of "real"</li>
+            <li>Not labelling SALT properly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:40px;color:var(--text2);font-size:14px;border-top:1px solid var(--border)">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);margin-bottom:8px">Good Luck Tomorrow! 🎯</div>
+  <p>You've got this. Review the SALT chart, memorize the sign rules, and practise one or two worked examples of each type.</p>
+</div>
+
+</body>
+</html>
